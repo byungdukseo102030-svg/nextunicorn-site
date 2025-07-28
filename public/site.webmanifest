@@ -1,0 +1,16 @@
+{
+  "name": "NextUnicorn - 스타트업 투자 분석 플랫폼",
+  "short_name": "NextUnicorn",
+  "description": "AI 기반 스타트업 투자 분석 및 실시간 경매 플랫폼",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f1a3a",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "/assets/vc-network.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+} 
