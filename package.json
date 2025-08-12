@@ -1,12 +1,13 @@
 {
   "name": "nextunicorn-site",
   "version": "1.0.0",
+  "homepage": "https://[your-github-username].github.io/nextunicorn-site",
   "private": true,
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && echo 'Build completed! Ready for deployment.'",
+    "deploy": "npm run build && gh-pages -d dist",
     "deploy:vercel": "vercel --prod",
     "deploy:netlify": "npm run build && echo 'Upload dist/ folder to Netlify'"
   },
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.12",
+    "gh-pages": "^6.3.0",
     "postcss": "^8.4.16",
     "tailwindcss": "^3.1.8",
     "terser": "^5.43.1",
