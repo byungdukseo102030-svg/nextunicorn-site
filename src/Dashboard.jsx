@@ -14,6 +14,8 @@ import StartupStorytelling from './components/StartupStorytelling';
 import NewsSentimentAnalysis from './components/NewsSentimentAnalysis';
 import RealTimeAuction from './components/RealTimeAuction';
 
+import PerformanceOptimizer from './components/PerformanceOptimizer';
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const mockDataGenerator = new MockDataGenerator();
@@ -129,6 +131,7 @@ export default function Dashboard() {
   const [showAuction, setShowAuction] = useState(false);
   const [selectedStartupForAuction, setSelectedStartupForAuction] = useState(null);
 
+
   // 폴백 데이터 (API 실패 시 사용)
   const fallbackStartups = [
     { id: 1, name: "TechFlow", koreanName: "테크플로우", description: "AI-powered workflow automation platform", koreanDescription: "AI 기반 워크플로우 자동화 플랫폼", ipoProbability: 85, category: "AI/ML", koreanCategory: "인공지능/머신러닝", founded: 2019, location: "San Francisco, CA", koreanLocation: "샌프란시스코", funding: "Series C", valuation: "$1.2B", employees: 250, lastFunding: "2023-12-01", investors: ["Sequoia Capital", "Andreessen Horowitz"], competitors: ["Zapier", "Automation Anywhere"], news: ["Major enterprise contract", "AI breakthrough"] },
@@ -155,7 +158,9 @@ export default function Dashboard() {
     { id: 22, name: "VR Gaming", koreanName: "VR게이밍", description: "Immersive virtual reality gaming platform", koreanDescription: "몰입형 가상현실 게임 플랫폼", ipoProbability: 65, category: "Gaming", koreanCategory: "게임", founded: 2020, location: "Los Angeles, CA", koreanLocation: "로스앤젤레스", funding: "Series B", valuation: "$550M", employees: 180, lastFunding: "2023-09-15", investors: ["Tencent", "Sony Ventures"], competitors: ["Meta", "HTC Vive"], news: ["VR gaming breakthrough", "Major game studio partnership"] },
     { id: 23, name: "SmartHome AI", koreanName: "스마트홈AI", description: "AI-powered smart home automation", koreanDescription: "AI 기반 스마트홈 자동화", ipoProbability: 75, category: "IoT", koreanCategory: "사물인터넷", founded: 2019, location: "Seattle, WA", koreanLocation: "시애틀", funding: "Series C", valuation: "$900M", employees: 280, lastFunding: "2023-11-05", investors: ["Amazon", "Google Ventures"], competitors: ["Nest", "Ring"], news: ["Smart home AI breakthrough", "Major retailer partnership"] },
     { id: 24, name: "DroneTech", koreanName: "드론테크", description: "Autonomous drone delivery network", koreanDescription: "자율주행 드론 배송 네트워크", ipoProbability: 60, category: "DroneTech", koreanCategory: "드론기술", founded: 2021, location: "San Diego, CA", koreanLocation: "샌디에고", funding: "Series A", valuation: "$350M", employees: 120, lastFunding: "2023-06-10", investors: ["UPS Ventures", "FedEx Ventures"], competitors: ["Wing", "Zipline"], news: ["Drone delivery breakthrough", "Regulatory approval"] },
-    { id: 25, name: "QuantumCrypto", koreanName: "퀀텀크립토", description: "Quantum-resistant cryptography", koreanDescription: "양자내성 암호화", ipoProbability: 80, category: "QuantumTech", koreanCategory: "양자기술", founded: 2020, location: "Zurich, Switzerland", koreanLocation: "취리히", funding: "Series B", valuation: "$600M", employees: 150, lastFunding: "2023-08-25", investors: ["Swiss Federal Institute", "IBM Ventures"], competitors: ["Post-Quantum", "ISARA"], news: ["Quantum crypto breakthrough", "Government contract"] }
+    { id: 25, name: "QuantumCrypto", koreanName: "퀀텀크립토", description: "Quantum-resistant cryptography", koreanDescription: "양자내성 암호화", ipoProbability: 80, category: "QuantumTech", koreanCategory: "양자기술", founded: 2020, location: "Zurich, Switzerland", koreanLocation: "취리히", funding: "Series B", valuation: "$600M", employees: 150, lastFunding: "2023-08-25", investors: ["Swiss Federal Institute", "IBM Ventures"], competitors: ["Post-Quantum", "ISARA"], news: ["Quantum crypto breakthrough", "Government contract"] },
+    { id: 26, name: "AI Solutions", koreanName: "AI솔루션", description: "AI-powered business solutions", koreanDescription: "AI 기반 비즈니스 솔루션", ipoProbability: 85, category: "AI/ML", koreanCategory: "인공지능/머신러닝", founded: 2019, location: "Seoul, South Korea", koreanLocation: "서울", funding: "Series C", valuation: "$1.5B", employees: 300, lastFunding: "2023-12-15", investors: ["Kakao Ventures", "Naver D2SF"], competitors: ["Coupang", "Baemin"], news: ["AI breakthrough", "Major enterprise contract"] },
+    { id: 27, name: "Machine Learning Pro", koreanName: "머신러닝프로", description: "Advanced machine learning platform", koreanDescription: "고급 머신러닝 플랫폼", ipoProbability: 90, category: "AI/ML", koreanCategory: "인공지능/머신러닝", founded: 2018, location: "Busan, South Korea", koreanLocation: "부산", funding: "Series D", valuation: "$2.2B", employees: 450, lastFunding: "2023-11-20", investors: ["SK Telecom", "KT Investment"], competitors: ["Samsung SDS", "LG CNS"], news: ["ML breakthrough", "Global expansion"] }
   ];
 
   const categories = ["All Categories", "AI/ML", "CleanTech", "HealthTech", "FinTech", "SpaceTech", "QuantumTech", "BioTech", "CyberSecurity", "Robotics", "Blockchain", "EdTech", "AgriTech", "Gaming", "IoT", "DroneTech"];
@@ -214,6 +219,11 @@ export default function Dashboard() {
     return true;
   };
 
+  // 디버깅: 데이터 상태 확인
+  console.log('🔍 현재 startups 배열 길이:', startups.length);
+  console.log('🔍 현재 searchTerm:', searchTerm);
+  console.log('🔍 fallbackStartups 길이:', fallbackStartups.length);
+  
   // 필터링된 스타트업 계산 (향상된 검색 기능)
   const filteredStartups = (startups.length > 0 ? startups : fallbackStartups).filter(startup => {
     // 카테고리 필터
@@ -225,60 +235,45 @@ export default function Dashboard() {
       (selectedProbability === "medium" && startup.ipoProbability >= 60 && startup.ipoProbability < 80) ||
       (selectedProbability === "low" && startup.ipoProbability < 60);
     
-    // 향상된 검색 기능
+    // 간단한 검색 기능
     const searchLower = searchTerm.toLowerCase().trim();
     let matchesSearch = true;
     
     if (searchLower) {
-      // 검색어를 공백으로 분리하여 각 단어별로 검색
-      const searchWords = searchLower.split(/\s+/).filter(word => word.length > 0);
+      console.log('🔍 검색어:', searchLower);
+      console.log('🔍 검색 대상 스타트업:', startup.name);
+      console.log('🔍 스타트업 카테고리:', startup.category);
+      console.log('🔍 스타트업 한국어 카테고리:', startup.koreanCategory);
       
-      matchesSearch = searchWords.every(word => {
-        // 각 단어가 다음 중 하나라도 포함되어야 함
-        return (
+      // AI 검색을 위한 특별 처리
+      if (searchLower === 'ai') {
+        matchesSearch = (
+          startup.category === 'AI/ML' ||
+          startup.koreanCategory === '인공지능/머신러닝' ||
+          startup.name.toLowerCase().includes('ai') ||
+          startup.koreanName.toLowerCase().includes('ai') ||
+          startup.description.toLowerCase().includes('ai') ||
+          startup.koreanDescription.toLowerCase().includes('ai')
+        );
+      } else {
+        matchesSearch = (
           // 기본 정보 검색
-          startup.name.toLowerCase().includes(word) ||
-          startup.koreanName.toLowerCase().includes(word) ||
-          startup.description.toLowerCase().includes(word) ||
-          startup.koreanDescription.toLowerCase().includes(word) ||
+          startup.name.toLowerCase().includes(searchLower) ||
+          startup.koreanName.toLowerCase().includes(searchLower) ||
+          startup.description.toLowerCase().includes(searchLower) ||
+          startup.koreanDescription.toLowerCase().includes(searchLower) ||
           
           // 카테고리 검색
-          startup.category.toLowerCase().includes(word) ||
-          startup.koreanCategory.toLowerCase().includes(word) ||
+          startup.category.toLowerCase().includes(searchLower) ||
+          startup.koreanCategory.toLowerCase().includes(searchLower) ||
           
           // 위치 검색
-          startup.location.toLowerCase().includes(word) ||
-          startup.koreanLocation.toLowerCase().includes(word) ||
-          
-          // 투자자 검색
-          startup.investors.some(investor => investor.toLowerCase().includes(word)) ||
-          
-          // 가치 평가 검색
-          startup.valuation.toLowerCase().includes(word) ||
-          startup.funding.toLowerCase().includes(word) ||
-          
-          // 설립년도 검색
-          startup.founded.toString().includes(word) ||
-          
-          // 뉴스 검색
-          startup.news.some(news => news.toLowerCase().includes(word)) ||
-          
-                     // 경쟁사 검색
-           startup.competitors.some(competitor => {
-             const competitorName = typeof competitor === 'object' ? competitor.name : competitor;
-             return competitorName.toLowerCase().includes(word);
-           }) ||
-          
-          // 직원 수 검색 (숫자 포함)
-          startup.employees.toString().includes(word) ||
-          
-          // 부분 일치 검색 (단어의 일부만 포함되어도 매치)
-          startup.name.toLowerCase().split(' ').some(part => part.includes(word)) ||
-          startup.koreanName.toLowerCase().split(' ').some(part => part.includes(word)) ||
-          startup.description.toLowerCase().split(' ').some(part => part.includes(word)) ||
-          startup.koreanDescription.toLowerCase().split(' ').some(part => part.includes(word))
+          startup.location.toLowerCase().includes(searchLower) ||
+          startup.koreanLocation.toLowerCase().includes(searchLower)
         );
-      });
+      }
+      
+      console.log('🔍 검색 결과:', matchesSearch);
     }
     
     // 고급 필터 적용
@@ -1699,6 +1694,9 @@ export default function Dashboard() {
               <p className="text-gray-400 mb-6 max-w-md mx-auto">
                 {searchTerm ? `"${searchTerm}"에 대한 검색 결과가 없습니다.` : "표시할 스타트업이 없습니다."}
               </p>
+              <div className="text-xs text-gray-500 mb-4">
+                디버그: startups={startups.length}, fallback={fallbackStartups.length}, searchTerm="{searchTerm}"
+              </div>
               
               {/* 검색 팁 */}
               {searchTerm && (
@@ -2695,6 +2693,11 @@ export default function Dashboard() {
           }}
         />
       )}
+
+
+
+      {/* 성능 최적화 모니터 */}
+      <PerformanceOptimizer />
     </div>
   );
 } 
